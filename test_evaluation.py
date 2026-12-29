@@ -6,7 +6,15 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from evaluate import GROUPS, read_inputs, record, verify, grade, timeout_evidence
+from evaluate import (
+    GROUPS,
+    read_inputs,
+    record,
+    verify,
+    grade,
+    timeout_evidence,
+    requested,
+)
 from compare import compare, RESULTS, VERSIONS, verdict
 
 
@@ -21,10 +29,17 @@ class Reproducibility(unittest.TestCase):
         self.assertEqual(
             [
                 sum(bool(r["model_patch"]) for r in self.data[v].values())
-                for v in VERSIONS
+                for v in ("v2", "v3", "v4")
             ],
             [219, 290, 298],
         )
+
+    def test_isolated_release(self):
+        with patch.dict("os.environ", {"LITE_VERSION": "v4"}):
+            self.assertEqual(list(read_inputs()), ["v4"])
+        with patch.dict("os.environ", {"LITE_VERSION": "unknown"}):
+            with self.assertRaises(ValueError):
+                requested()
 
     def test_invalid_grades(self):
         for report in (

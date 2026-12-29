@@ -1,6 +1,18 @@
-name: SWE-bench Lite | 3 versions x 300 tasks
+name: SWE-bench Lite | 300 tasks per release
 on:
+  push:
+    branches: [v5-evaluation]
+    paths: ['predictions/v5.jsonl']
   workflow_dispatch:
+    inputs:
+      version:
+        description: Frozen submission to evaluate
+        type: choice
+        options: [v5, all, v4, v3, v2]
+        default: v5
+        required: true
+env:
+  LITE_VERSION: ${{ inputs.version || 'v5' }}
 permissions:
   contents: read
 concurrency:
@@ -64,6 +76,8 @@ jobs:
         with:
           pattern: grades-*
           path: inputs
+      - name: Isolate fresh reports from the historical archive
+        run: mv results "$RUNNER_TEMP/previous-results"
       - run: python3 evaluate.py join inputs
       - uses: actions/upload-artifact@v4
         with:
