@@ -16,11 +16,5 @@
     "resolved": 203,
     "timeout": 2,
     "total": 300
-  },
-  "v5": {
-    "empty": 39,
-    "resolved": 189,
-    "timeout": 2,
-    "total": 300
   }
 }

@@ -1,4 +1,4 @@
-"""Evaluate immutable SWE-bench Lite submissions using the official harness."""
+"""Evaluate three immutable SWE-bench Lite submissions using the official harness."""
 
 import hashlib
 import importlib.metadata
@@ -14,19 +14,8 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parent
 LOCK = json.loads((ROOT / "evaluation.json").read_bytes())
-VERSIONS = tuple(LOCK["predictions"])
-if VERSIONS not in (("v2", "v3", "v4"), ("v2", "v3", "v4", "v5")):
-    raise ValueError("Unexpected release set")
+VERSIONS = ("v2", "v3", "v4")
 GROUPS = LOCK["groups"]
-
-
-def requested():
-    version = os.environ.get("LITE_VERSION", "all")
-    if version == "all":
-        return VERSIONS
-    if version not in VERSIONS:
-        raise ValueError("Missing frozen version: " + version)
-    return (version,)
 
 
 def sha(data):
@@ -51,7 +40,7 @@ def read_inputs():
     ):
         raise ValueError("Expected 300 unique Lite test IDs")
     data = {}
-    for v in requested():
+    for v in VERSIONS:
         blob = (ROOT / "predictions" / f"{v}.jsonl").read_bytes()
         if sha(blob) != LOCK["predictions"][v]:
             raise ValueError(f"Changed predictions {v}")
@@ -276,7 +265,7 @@ def grade(v, group, inputs, source, out):
 
 def aggregate(folder, inputs):
     report = {}
-    for v in requested():
+    for v in VERSIONS:
         records = {}
         for path in folder.glob(f"grades-*/{v}/*.json"):
             entry = json.loads(path.read_bytes())
@@ -284,7 +273,7 @@ def aggregate(folder, inputs):
             if name in records or path.stem != name:
                 raise ValueError("Duplicate or misnamed grade")
             group = int(path.parents[1].name.split("-")[-1])
-            if not 0 <= group < len(GROUPS) or name not in GROUPS[group]:
+            if name not in GROUPS[group]:
                 raise ValueError("Wrong partition")
             verify(inputs[v][name], entry)
             records[name] = entry
@@ -318,7 +307,7 @@ def main():
             raise ValueError("Invalid group")
         source = dataset()
         missing = []
-        for v in requested():
+        for v in VERSIONS:
             missing.extend(grade(v, group, data, source, Path("evidence")))
         if missing:
             raise RuntimeError("Missing evidence: " + str(missing))

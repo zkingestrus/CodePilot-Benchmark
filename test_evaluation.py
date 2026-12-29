@@ -6,15 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from evaluate import (
-    GROUPS,
-    read_inputs,
-    record,
-    verify,
-    grade,
-    timeout_evidence,
-    requested,
-)
+from evaluate import GROUPS, read_inputs, record, verify, grade, timeout_evidence
 from compare import compare, RESULTS, VERSIONS, verdict
 
 
@@ -29,17 +21,10 @@ class Reproducibility(unittest.TestCase):
         self.assertEqual(
             [
                 sum(bool(r["model_patch"]) for r in self.data[v].values())
-                for v in ("v2", "v3", "v4", "v5")
+                for v in VERSIONS
             ],
-            [219, 290, 298, 261],
+            [219, 290, 298],
         )
-
-    def test_isolated_release(self):
-        with patch.dict("os.environ", {"LITE_VERSION": "v4"}):
-            self.assertEqual(list(read_inputs()), ["v4"])
-        with patch.dict("os.environ", {"LITE_VERSION": "unknown"}):
-            with self.assertRaises(ValueError):
-                requested()
 
     def test_invalid_grades(self):
         for report in (
@@ -75,9 +60,6 @@ class Reproducibility(unittest.TestCase):
             v: json.loads((RESULTS / v / "grades.json").read_bytes()) for v in VERSIONS
         }
         statuses, derived = compare(self.data, records)
-        empty = {k for k, r in self.data["v5"].items() if not r["model_patch"]}
-        self.assertEqual(len(empty), 39)
-        self.assertEqual(empty, {k for k, v in statuses["v5"].items() if v == "empty"})
         self.assertEqual(
             derived, json.loads((RESULTS / "comparison.json").read_bytes())
         )
