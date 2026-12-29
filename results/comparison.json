@@ -1,0 +1,291 @@
+{
+  "by_repo": {
+    "astropy/astropy": {
+      "total": 6,
+      "v2": 3,
+      "v3": 4,
+      "v4": 4
+    },
+    "django/django": {
+      "total": 114,
+      "v2": 73,
+      "v3": 79,
+      "v4": 86
+    },
+    "matplotlib/matplotlib": {
+      "total": 23,
+      "v2": 14,
+      "v3": 16,
+      "v4": 17
+    },
+    "mwaskom/seaborn": {
+      "total": 4,
+      "v2": 1,
+      "v3": 2,
+      "v4": 4
+    },
+    "pallets/flask": {
+      "total": 3,
+      "v2": 1,
+      "v3": 1,
+      "v4": 1
+    },
+    "psf/requests": {
+      "total": 6,
+      "v2": 0,
+      "v3": 0,
+      "v4": 0
+    },
+    "pydata/xarray": {
+      "total": 5,
+      "v2": 1,
+      "v3": 2,
+      "v4": 2
+    },
+    "pylint-dev/pylint": {
+      "total": 6,
+      "v2": 3,
+      "v3": 3,
+      "v4": 3
+    },
+    "pytest-dev/pytest": {
+      "total": 17,
+      "v2": 10,
+      "v3": 9,
+      "v4": 13
+    },
+    "scikit-learn/scikit-learn": {
+      "total": 23,
+      "v2": 17,
+      "v3": 19,
+      "v4": 15
+    },
+    "sphinx-doc/sphinx": {
+      "total": 16,
+      "v2": 6,
+      "v3": 9,
+      "v4": 10
+    },
+    "sympy/sympy": {
+      "total": 77,
+      "v2": 32,
+      "v3": 41,
+      "v4": 48
+    }
+  },
+  "outcomes": {
+    "v2": {
+      "FAIL_TO_PASS": 47,
+      "FAIL_TO_PASS+PASS_TO_PASS": 7,
+      "PASS_TO_PASS": 4,
+      "empty": 81,
+      "resolved": 161
+    },
+    "v3": {
+      "FAIL_TO_PASS": 86,
+      "FAIL_TO_PASS+PASS_TO_PASS": 12,
+      "PASS_TO_PASS": 5,
+      "apply_failed": 1,
+      "empty": 10,
+      "resolved": 185,
+      "timeout": 1
+    },
+    "v4": {
+      "FAIL_TO_PASS": 78,
+      "FAIL_TO_PASS+PASS_TO_PASS": 10,
+      "PASS_TO_PASS": 4,
+      "apply_failed": 1,
+      "empty": 2,
+      "resolved": 203,
+      "timeout": 2
+    }
+  },
+  "transitions": {
+    "v2_to_v3": {
+      "both": 148,
+      "gained": [
+        "astropy__astropy-14182",
+        "django__django-11620",
+        "django__django-11742",
+        "django__django-11797",
+        "django__django-11910",
+        "django__django-12125",
+        "django__django-13158",
+        "django__django-13315",
+        "django__django-13551",
+        "django__django-14017",
+        "django__django-14997",
+        "django__django-15781",
+        "django__django-15814",
+        "django__django-15819",
+        "django__django-15902",
+        "django__django-16229",
+        "django__django-16400",
+        "matplotlib__matplotlib-25079",
+        "matplotlib__matplotlib-25433",
+        "matplotlib__matplotlib-25498",
+        "mwaskom__seaborn-2848",
+        "pydata__xarray-4094",
+        "scikit-learn__scikit-learn-11281",
+        "scikit-learn__scikit-learn-25500",
+        "sphinx-doc__sphinx-11445",
+        "sphinx-doc__sphinx-8627",
+        "sphinx-doc__sphinx-8801",
+        "sympy__sympy-12236",
+        "sympy__sympy-13031",
+        "sympy__sympy-14024",
+        "sympy__sympy-15346",
+        "sympy__sympy-16792",
+        "sympy__sympy-17022",
+        "sympy__sympy-21379",
+        "sympy__sympy-21627",
+        "sympy__sympy-22005",
+        "sympy__sympy-23262"
+      ],
+      "lost": [
+        "django__django-12113",
+        "django__django-12470",
+        "django__django-12700",
+        "django__django-12708",
+        "django__django-12915",
+        "django__django-13401",
+        "django__django-13768",
+        "django__django-14730",
+        "django__django-15061",
+        "django__django-15320",
+        "matplotlib__matplotlib-24334",
+        "pytest-dev__pytest-5221",
+        "sympy__sympy-14817"
+      ],
+      "neither": 102
+    },
+    "v2_to_v4": {
+      "both": 146,
+      "gained": [
+        "astropy__astropy-14182",
+        "django__django-11620",
+        "django__django-11742",
+        "django__django-11797",
+        "django__django-11910",
+        "django__django-12125",
+        "django__django-12308",
+        "django__django-12589",
+        "django__django-13158",
+        "django__django-13315",
+        "django__django-14017",
+        "django__django-14997",
+        "django__django-15202",
+        "django__django-15781",
+        "django__django-15814",
+        "django__django-15819",
+        "django__django-15902",
+        "django__django-16229",
+        "django__django-16400",
+        "django__django-16408",
+        "matplotlib__matplotlib-22711",
+        "matplotlib__matplotlib-25079",
+        "matplotlib__matplotlib-25433",
+        "matplotlib__matplotlib-25498",
+        "mwaskom__seaborn-2848",
+        "mwaskom__seaborn-3190",
+        "mwaskom__seaborn-3407",
+        "pydata__xarray-4094",
+        "pylint-dev__pylint-7080",
+        "pytest-dev__pytest-11148",
+        "pytest-dev__pytest-5103",
+        "pytest-dev__pytest-5495",
+        "pytest-dev__pytest-7490",
+        "scikit-learn__scikit-learn-11281",
+        "scikit-learn__scikit-learn-25500",
+        "sphinx-doc__sphinx-11445",
+        "sphinx-doc__sphinx-8282",
+        "sphinx-doc__sphinx-8627",
+        "sphinx-doc__sphinx-8801",
+        "sympy__sympy-11400",
+        "sympy__sympy-12236",
+        "sympy__sympy-12419",
+        "sympy__sympy-13031",
+        "sympy__sympy-13915",
+        "sympy__sympy-14024",
+        "sympy__sympy-15346",
+        "sympy__sympy-16792",
+        "sympy__sympy-16988",
+        "sympy__sympy-17022",
+        "sympy__sympy-17655",
+        "sympy__sympy-18087",
+        "sympy__sympy-19007",
+        "sympy__sympy-21379",
+        "sympy__sympy-21612",
+        "sympy__sympy-21627",
+        "sympy__sympy-22005",
+        "sympy__sympy-23262"
+      ],
+      "lost": [
+        "django__django-11583",
+        "django__django-11815",
+        "django__django-12113",
+        "django__django-13660",
+        "django__django-13768",
+        "django__django-15061",
+        "matplotlib__matplotlib-24334",
+        "pylint-dev__pylint-6506",
+        "pytest-dev__pytest-5221",
+        "scikit-learn__scikit-learn-10297",
+        "scikit-learn__scikit-learn-11040",
+        "scikit-learn__scikit-learn-13497",
+        "scikit-learn__scikit-learn-14983",
+        "sympy__sympy-20049",
+        "sympy__sympy-21055"
+      ],
+      "neither": 82
+    },
+    "v3_to_v4": {
+      "both": 174,
+      "gained": [
+        "django__django-12308",
+        "django__django-12470",
+        "django__django-12589",
+        "django__django-12700",
+        "django__django-12708",
+        "django__django-12915",
+        "django__django-13401",
+        "django__django-14730",
+        "django__django-15202",
+        "django__django-15320",
+        "django__django-16408",
+        "matplotlib__matplotlib-22711",
+        "mwaskom__seaborn-3190",
+        "mwaskom__seaborn-3407",
+        "pylint-dev__pylint-7080",
+        "pytest-dev__pytest-11148",
+        "pytest-dev__pytest-5103",
+        "pytest-dev__pytest-5495",
+        "pytest-dev__pytest-7490",
+        "sphinx-doc__sphinx-8282",
+        "sympy__sympy-11400",
+        "sympy__sympy-12419",
+        "sympy__sympy-13915",
+        "sympy__sympy-14817",
+        "sympy__sympy-16988",
+        "sympy__sympy-17655",
+        "sympy__sympy-18087",
+        "sympy__sympy-19007",
+        "sympy__sympy-21612"
+      ],
+      "lost": [
+        "django__django-11583",
+        "django__django-11815",
+        "django__django-13551",
+        "django__django-13660",
+        "pylint-dev__pylint-6506",
+        "scikit-learn__scikit-learn-10297",
+        "scikit-learn__scikit-learn-11040",
+        "scikit-learn__scikit-learn-13497",
+        "scikit-learn__scikit-learn-14983",
+        "sympy__sympy-20049",
+        "sympy__sympy-21055"
+      ],
+      "neither": 86
+    }
+  }
+}

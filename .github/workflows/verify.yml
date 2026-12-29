@@ -1,0 +1,18 @@
+name: Verify archived verdicts
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v test_evaluation
+      - run: python3 compare.py
+      - run: git diff --exit-code -- results
