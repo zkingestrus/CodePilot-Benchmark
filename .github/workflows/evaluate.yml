@@ -1,0 +1,73 @@
+name: SWE-bench Lite | 3 versions x 300 tasks
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lite-comparison
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      groups: ${{ steps.list.outputs.groups }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: list
+        run: |
+          set -e
+          groups=$(python3 evaluate.py matrix)
+          echo "groups=$groups" >> "$GITHUB_OUTPUT"
+  grade:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        group: ${{ fromJSON(needs.plan.outputs.groups) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -q swebench==5.0.2 pyarrow
+      - uses: actions/download-artifact@v4
+        if: github.run_attempt != '1'
+        continue-on-error: true
+        with:
+          name: grades-${{ matrix.group }}
+          path: evidence
+      - name: Evaluate frozen predictions in clean runs
+        run: python evaluate.py grade ${{ matrix.group }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: grades-${{ matrix.group }}
+          path: evidence/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 14
+  report:
+    runs-on: ubuntu-24.04
+    needs: grade
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: grades-*
+          path: inputs
+      - run: python3 evaluate.py join inputs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified
+          path: results/
+          overwrite: true
+          retention-days: 14
