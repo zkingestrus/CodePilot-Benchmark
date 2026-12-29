@@ -29,9 +29,9 @@ class Reproducibility(unittest.TestCase):
         self.assertEqual(
             [
                 sum(bool(r["model_patch"]) for r in self.data[v].values())
-                for v in ("v2", "v3", "v4")
+                for v in ("v2", "v3", "v4", "v5")
             ],
-            [219, 290, 298],
+            [219, 290, 298, 261],
         )
 
     def test_isolated_release(self):
@@ -75,6 +75,9 @@ class Reproducibility(unittest.TestCase):
             v: json.loads((RESULTS / v / "grades.json").read_bytes()) for v in VERSIONS
         }
         statuses, derived = compare(self.data, records)
+        empty = {k for k, r in self.data["v5"].items() if not r["model_patch"]}
+        self.assertEqual(len(empty), 39)
+        self.assertEqual(empty, {k for k, v in statuses["v5"].items() if v == "empty"})
         self.assertEqual(
             derived, json.loads((RESULTS / "comparison.json").read_bytes())
         )

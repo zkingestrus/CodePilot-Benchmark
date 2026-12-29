@@ -4,73 +4,85 @@
       "total": 6,
       "v2": 3,
       "v3": 4,
-      "v4": 4
+      "v4": 4,
+      "v5": 5
     },
     "django/django": {
       "total": 114,
       "v2": 73,
       "v3": 79,
-      "v4": 86
+      "v4": 86,
+      "v5": 85
     },
     "matplotlib/matplotlib": {
       "total": 23,
       "v2": 14,
       "v3": 16,
-      "v4": 17
+      "v4": 17,
+      "v5": 17
     },
     "mwaskom/seaborn": {
       "total": 4,
       "v2": 1,
       "v3": 2,
-      "v4": 4
+      "v4": 4,
+      "v5": 1
     },
     "pallets/flask": {
       "total": 3,
       "v2": 1,
       "v3": 1,
-      "v4": 1
+      "v4": 1,
+      "v5": 1
     },
     "psf/requests": {
       "total": 6,
       "v2": 0,
       "v3": 0,
-      "v4": 0
+      "v4": 0,
+      "v5": 0
     },
     "pydata/xarray": {
       "total": 5,
       "v2": 1,
       "v3": 2,
-      "v4": 2
+      "v4": 2,
+      "v5": 2
     },
     "pylint-dev/pylint": {
       "total": 6,
       "v2": 3,
       "v3": 3,
-      "v4": 3
+      "v4": 3,
+      "v5": 5
     },
     "pytest-dev/pytest": {
       "total": 17,
       "v2": 10,
       "v3": 9,
-      "v4": 13
+      "v4": 13,
+      "v5": 12
     },
     "scikit-learn/scikit-learn": {
       "total": 23,
       "v2": 17,
       "v3": 19,
-      "v4": 15
+      "v4": 15,
+      "v5": 17
     },
     "sphinx-doc/sphinx": {
       "total": 16,
       "v2": 6,
       "v3": 9,
-      "v4": 10
+      "v4": 10,
+      "v5": 10
     },
     "sympy/sympy": {
       "total": 77,
       "v2": 32,
       "v3": 41,
-      "v4": 48
+      "v4": 48,
+      "v5": 34
     }
   },
   "outcomes": {
@@ -97,6 +109,15 @@
       "apply_failed": 1,
       "empty": 2,
       "resolved": 203,
+      "timeout": 2
+    },
+    "v5": {
+      "FAIL_TO_PASS": 57,
+      "FAIL_TO_PASS+PASS_TO_PASS": 8,
+      "PASS_TO_PASS": 4,
+      "apply_failed": 1,
+      "empty": 39,
+      "resolved": 189,
       "timeout": 2
     }
   },
@@ -239,6 +260,66 @@
       ],
       "neither": 82
     },
+    "v2_to_v5": {
+      "both": 149,
+      "gained": [
+        "astropy__astropy-14182",
+        "astropy__astropy-14365",
+        "django__django-11620",
+        "django__django-11742",
+        "django__django-11910",
+        "django__django-12125",
+        "django__django-12308",
+        "django__django-13158",
+        "django__django-13315",
+        "django__django-13551",
+        "django__django-14017",
+        "django__django-14534",
+        "django__django-14997",
+        "django__django-15213",
+        "django__django-15400",
+        "django__django-15781",
+        "django__django-15814",
+        "django__django-15902",
+        "matplotlib__matplotlib-22835",
+        "matplotlib__matplotlib-25433",
+        "matplotlib__matplotlib-25498",
+        "pydata__xarray-4094",
+        "pylint-dev__pylint-7114",
+        "pylint-dev__pylint-7228",
+        "pytest-dev__pytest-11148",
+        "pytest-dev__pytest-5495",
+        "pytest-dev__pytest-8365",
+        "scikit-learn__scikit-learn-11281",
+        "scikit-learn__scikit-learn-25500",
+        "sphinx-doc__sphinx-11445",
+        "sphinx-doc__sphinx-8506",
+        "sphinx-doc__sphinx-8627",
+        "sphinx-doc__sphinx-8801",
+        "sympy__sympy-11400",
+        "sympy__sympy-14024",
+        "sympy__sympy-16988",
+        "sympy__sympy-17655",
+        "sympy__sympy-21612",
+        "sympy__sympy-22005",
+        "sympy__sympy-23262"
+      ],
+      "lost": [
+        "django__django-11848",
+        "django__django-14411",
+        "django__django-15320",
+        "django__django-17051",
+        "pytest-dev__pytest-5221",
+        "scikit-learn__scikit-learn-11040",
+        "scikit-learn__scikit-learn-14087",
+        "sympy__sympy-14817",
+        "sympy__sympy-15011",
+        "sympy__sympy-18057",
+        "sympy__sympy-18532",
+        "sympy__sympy-21614"
+      ],
+      "neither": 99
+    },
     "v3_to_v4": {
       "both": 174,
       "gained": [
@@ -286,6 +367,130 @@
         "sympy__sympy-21055"
       ],
       "neither": 86
+    },
+    "v3_to_v5": {
+      "both": 163,
+      "gained": [
+        "astropy__astropy-14365",
+        "django__django-12113",
+        "django__django-12308",
+        "django__django-12470",
+        "django__django-12700",
+        "django__django-12708",
+        "django__django-12915",
+        "django__django-13401",
+        "django__django-13768",
+        "django__django-14534",
+        "django__django-14730",
+        "django__django-15061",
+        "django__django-15213",
+        "django__django-15400",
+        "matplotlib__matplotlib-22835",
+        "matplotlib__matplotlib-24334",
+        "pylint-dev__pylint-7114",
+        "pylint-dev__pylint-7228",
+        "pytest-dev__pytest-11148",
+        "pytest-dev__pytest-5495",
+        "pytest-dev__pytest-8365",
+        "sphinx-doc__sphinx-8506",
+        "sympy__sympy-11400",
+        "sympy__sympy-16988",
+        "sympy__sympy-17655",
+        "sympy__sympy-21612"
+      ],
+      "lost": [
+        "django__django-11797",
+        "django__django-11848",
+        "django__django-14411",
+        "django__django-15819",
+        "django__django-16229",
+        "django__django-16400",
+        "django__django-17051",
+        "matplotlib__matplotlib-25079",
+        "mwaskom__seaborn-2848",
+        "scikit-learn__scikit-learn-11040",
+        "scikit-learn__scikit-learn-14087",
+        "sympy__sympy-12236",
+        "sympy__sympy-13031",
+        "sympy__sympy-15011",
+        "sympy__sympy-15346",
+        "sympy__sympy-16792",
+        "sympy__sympy-17022",
+        "sympy__sympy-18057",
+        "sympy__sympy-18532",
+        "sympy__sympy-21379",
+        "sympy__sympy-21614",
+        "sympy__sympy-21627"
+      ],
+      "neither": 89
+    },
+    "v4_to_v5": {
+      "both": 166,
+      "gained": [
+        "astropy__astropy-14365",
+        "django__django-11583",
+        "django__django-11815",
+        "django__django-12113",
+        "django__django-13551",
+        "django__django-13660",
+        "django__django-13768",
+        "django__django-14534",
+        "django__django-15061",
+        "django__django-15213",
+        "django__django-15400",
+        "matplotlib__matplotlib-22835",
+        "matplotlib__matplotlib-24334",
+        "pylint-dev__pylint-6506",
+        "pylint-dev__pylint-7114",
+        "pylint-dev__pylint-7228",
+        "pytest-dev__pytest-8365",
+        "scikit-learn__scikit-learn-10297",
+        "scikit-learn__scikit-learn-13497",
+        "scikit-learn__scikit-learn-14983",
+        "sphinx-doc__sphinx-8506",
+        "sympy__sympy-20049",
+        "sympy__sympy-21055"
+      ],
+      "lost": [
+        "django__django-11797",
+        "django__django-11848",
+        "django__django-12589",
+        "django__django-14411",
+        "django__django-15202",
+        "django__django-15320",
+        "django__django-15819",
+        "django__django-16229",
+        "django__django-16400",
+        "django__django-16408",
+        "django__django-17051",
+        "matplotlib__matplotlib-22711",
+        "matplotlib__matplotlib-25079",
+        "mwaskom__seaborn-2848",
+        "mwaskom__seaborn-3190",
+        "mwaskom__seaborn-3407",
+        "pylint-dev__pylint-7080",
+        "pytest-dev__pytest-5103",
+        "pytest-dev__pytest-7490",
+        "scikit-learn__scikit-learn-14087",
+        "sphinx-doc__sphinx-8282",
+        "sympy__sympy-12236",
+        "sympy__sympy-12419",
+        "sympy__sympy-13031",
+        "sympy__sympy-13915",
+        "sympy__sympy-14817",
+        "sympy__sympy-15011",
+        "sympy__sympy-15346",
+        "sympy__sympy-16792",
+        "sympy__sympy-17022",
+        "sympy__sympy-18057",
+        "sympy__sympy-18087",
+        "sympy__sympy-18532",
+        "sympy__sympy-19007",
+        "sympy__sympy-21379",
+        "sympy__sympy-21614",
+        "sympy__sympy-21627"
+      ],
+      "neither": 74
     }
   }
 }
